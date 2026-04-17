@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Said Yes 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ffe6f0, #ffccdd);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    background-image: url('image.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* sparkle hearts */
+.heart {
+    position: absolute;
+    color: #ff66a3;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+h1 {
+    color: #ff3385;
+    font-size: 30px;
+    animation: pop 1.5s ease;
+}
+
+img {
+    text-shadow: 10px 10px 10px 10px white;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
+</head>
+
+<body>
+    <img src="hello.png" width="300px" id="bunny">
+
+<h1>🥹💖 Dekhaa mujhee pataa thaa ki aap yesss hi click kroge 💕</h1>
+
+<script>
+// floating hearts here too
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 400);
+</script>
+
+</body>
+</html>

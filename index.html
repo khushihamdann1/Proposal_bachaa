@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Husband? 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('image.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: #ff99bb;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #ff4d88;
+}
+
+#emoji {
+    font-size: 60px;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button, a {
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+#yesBtn {
+    background-color: #66ff99;
+    color: black;
+}
+
+#noBtn {
+    background-color: #ff4d4d;
+    color: white;
+    position: relative;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <div id="emoji">🐰</div>
+    <h1 id="question">Will you be my husband? 💖</h1>
+
+```
+<a href="yes.html" id="yesBtn">Yes 💚</a>
+<button id="noBtn">No 💔</button>
+```
+
+</div>
+
+<script>
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+let noClickCount = 0;
+
+const messages = [
+    "Jaana please click yes 💕",
+    "Jaan please 🥺",
+    "Why are you doing this pleasee click yess 😭",
+    "Haha ab click krke dikhao red ko 😈"
+];
+
+const emojis = ["🐰","🥺🐰","😢🐰","😭🐰","😈🐰"];
+
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const question = document.getElementById('question');
+const emoji = document.getElementById('emoji');
+
+noBtn.addEventListener('click', () => {
+    noClickCount++;
+
+    if(noClickCount <= messages.length) {
+        question.textContent = messages[noClickCount - 1];
+        emoji.textContent = emojis[noClickCount];
+    }
+
+    // shake effect
+    noBtn.animate([
+        { transform: 'translateX(0px)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(6px)' },
+        { transform: 'translateX(0px)' }
+    ], { duration: 300 });
+
+    // scaling
+    let scaleDown = Math.max(1 - noClickCount * 0.2, 0.4);
+    let scaleUp = 1 + noClickCount * 0.25;
+
+    noBtn.style.transform = `scale(${scaleDown})`;
+    yesBtn.style.transform = `scale(${scaleUp})`;
+
+    // escape mode (fixed + reliable)
+    if (noClickCount === 4) {
+        noBtn.style.position = 'absolute';
+
+        noBtn.addEventListener('mouseover', () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+    }
+});
+</script>
+
+</body>
+</html>
+
